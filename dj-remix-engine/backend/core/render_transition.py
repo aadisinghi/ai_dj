@@ -131,9 +131,17 @@ def _time_stretch_stems(stems: dict, rate: float, target_samples: int) -> dict:
     return out
 
 
-def _apply_fx(a_mix: np.ndarray, b_mix: np.ndarray, strategy: str, sr: int) -> tuple:
-    """Apply strategy-specific effects to the separated A and B stem mixes."""
+def _apply_fx(
+    a_mix: np.ndarray, b_mix: np.ndarray, strategy: str, sr: int,
+    vocal_clash_score: float = 1.0,
+) -> tuple:
+    """Apply strategy-specific effects to the separated A and B stem mixes.
+
+    When vocal_clash_score < 0.35 the beats are overlaying cleanly, so we skip
+    the HPF sweep on B — no need to artificially thin out the incoming track.
+    """
     n = b_mix.shape[1]
+    clean_overlay = vocal_clash_score < 0.35
 
     if strategy == "echo_out":
         board = Pedalboard([
@@ -143,13 +151,15 @@ def _apply_fx(a_mix: np.ndarray, b_mix: np.ndarray, strategy: str, sr: int) -> t
         a_mix = _trim_pad(board.process(a_mix.astype(np.float32), sr), n)
 
     elif strategy == "drum_bridge":
-        # HPF the incoming B mix until its bass enters (~t=0.48), then blend back to full
-        b_hpf = _trim_pad(
-            Pedalboard([HighpassFilter(cutoff_frequency_hz=50.0)]).process(b_mix.astype(np.float32), sr),
-            n,
-        )
-        blend = np.clip((np.linspace(0.0, 1.0, n, dtype=np.float32) - 0.28) / 0.22, 0.0, 1.0)
-        b_mix = b_hpf * (1.0 - blend) + b_mix * blend
+        if not clean_overlay:
+            # HPF the incoming B mix until its bass enters (~t=0.48), then blend to full.
+            # Only needed when there is vocal/bass clash risk.
+            b_hpf = _trim_pad(
+                Pedalboard([HighpassFilter(cutoff_frequency_hz=50.0)]).process(b_mix.astype(np.float32), sr),
+                n,
+            )
+            blend = np.clip((np.linspace(0.0, 1.0, n, dtype=np.float32) - 0.28) / 0.22, 0.0, 1.0)
+            b_mix = b_hpf * (1.0 - blend) + b_mix * blend
 
     elif strategy == "bass_swap":
         board = Pedalboard([HighpassFilter(cutoff_frequency_hz=28.0)])
@@ -214,10 +224,11 @@ def render_transition(
     # Once A's drums fully exit, snap B to full over 800ms.
     a_drums = ca["drums"]
     b_drums_base = cb["drums"]
+    vocal_clash = float(candidate.get("vocal_clash_score", 1.0))
     # Overlay = both A's drums meaningfully present AND B's drums at a listenable level
     overlay_mask = (a_drums > 0.20) & (b_drums_base > 0.30)
+    overlay_start = int(np.argmax(overlay_mask)) if overlay_mask.any() else 0
     if overlay_mask.any():
-        overlay_start = int(np.argmax(overlay_mask))
         a_tail = a_drums[overlay_start:]
         a_gone_local = np.where(a_tail < 0.05)[0]
         a_gone_idx = overlay_start + int(a_gone_local[0]) if len(a_gone_local) > 0 else T
@@ -235,6 +246,21 @@ def render_transition(
                 if a_gone_idx + ramp_n < T:
                     cb[stem][a_gone_idx + ramp_n:] = 1.0
 
+    # When vocal clash is low the beats are already overlaying cleanly — bring B's
+    # full sound in quickly at the overlay point instead of slow-filtering it in.
+    # This avoids the "thin/filtered anticipation" effect the listener hears as an
+    # unnecessary filter sweep when the transition is already sounding good.
+    if vocal_clash < 0.35 and overlay_mask.any():
+        quick_ramp_n = min(int(sr * 1.5), T - overlay_start)
+        for stem in ("bass", "vocals", "other"):
+            start_val = float(cb[stem][overlay_start])
+            if quick_ramp_n > 0:
+                cb[stem][overlay_start:overlay_start + quick_ramp_n] = np.linspace(
+                    start_val, 1.0, quick_ramp_n, dtype=np.float32
+                )
+            if overlay_start + quick_ramp_n < T:
+                cb[stem][overlay_start + quick_ramp_n:] = 1.0
+
     a_mix = np.zeros((2, T), dtype=np.float32)
     b_mix = np.zeros((2, T), dtype=np.float32)
     for stem in ("drums", "bass", "vocals", "other"):
@@ -246,7 +272,7 @@ def render_transition(
     b_mix *= 0.45
 
     # Strategy FX, then sum
-    a_mix, b_mix = _apply_fx(a_mix, b_mix, strategy, sr)
+    a_mix, b_mix = _apply_fx(a_mix, b_mix, strategy, sr, vocal_clash)
     mix = _trim_pad(a_mix, T) + _trim_pad(b_mix, T)
 
     # 12ms micro-fades at edit boundaries to prevent clicks

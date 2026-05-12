@@ -305,8 +305,9 @@ def _render_one_transition(
 ) -> tuple:
     """Generate candidates, pick best, render, log everything.
 
-    Returns (audio_array, stretch_ratio) so the caller can correctly
-    compute where song B's playhead is after the stretched transition.
+    Returns (audio_array, stretch_ratio, actual_entry_t) so the caller can
+    correctly compute where song B's playhead is after the stretched transition.
+    actual_entry_t is the beat-snapped entry time render_transition uses internally.
     """
     sr = track_a["sr"]
 
@@ -336,6 +337,13 @@ def _render_one_transition(
     best = candidates[0]
     stretch_ratio = float(best.get("stretch_ratio", 1.0))
 
+    # Compute the beat-snapped entry time that render_transition will use internally,
+    # so the caller can place song B's standalone segment at the correct position.
+    actual_entry_t = float(best["track_b_entry"])
+    bt_b = track_b.get("beat_times", np.array([]))
+    if len(bt_b) > 0:
+        actual_entry_t = float(bt_b[int(np.argmin(np.abs(bt_b - actual_entry_t)))])
+
     ai_log.append({
         "step": f"transition_{track_a['path'].stem}_to_{track_b['path'].stem}",
         "ai_made_decision": False,
@@ -359,7 +367,7 @@ def _render_one_transition(
 
     y, _ = sf.read(str(out_path), dtype="float32", always_2d=True)
     out_path.unlink()   # intermediate file — delete after reading into memory
-    return y.T, stretch_ratio  # (2, N), stretch_ratio
+    return y.T, stretch_ratio, actual_entry_t  # (2, N), stretch_ratio, actual_entry_t
 
 
 # ---------------------------------------------------------------------------
@@ -480,7 +488,7 @@ def build_set(
         trans_path = RENDERS_DIR / f"_set_trans_{i+1}_{ta['path'].stem}_to_{tb['path'].stem}.wav"
         print(f"  [transition {i+1}] {ta['path'].stem} → {tb['path'].stem}  "
               f"(exit {exit_a:.1f}s, entry {entry_b:.1f}s)")
-        trans_audio, stretch_ratio = _render_one_transition(
+        trans_audio, stretch_ratio, actual_entry_b = _render_one_transition(
             ta, tb, stems_a, stems_b,
             exit_a, entry_b, transition_length, trans_path, ai_log
         )
@@ -495,11 +503,10 @@ def build_set(
         t_cursor += transition_length
 
         # Standalone segment of track B (middle or outro).
-        # The transition time-stretched song B by stretch_ratio, so it consumed
-        # transition_length * stretch_ratio seconds of B's original audio.
-        # The standalone must start from that exact position — not transition_length
-        # seconds in — otherwise there is a backward/forward position jump at the join.
-        play_start_b = entry_b + transition_length * stretch_ratio
+        # Use actual_entry_b (the beat-snapped cue that render_transition used) not
+        # entry_b (first-beat-after-2s) so the standalone continues from exactly where
+        # the transition left off in song B's audio — no backward/forward jump.
+        play_start_b = actual_entry_b + transition_length * stretch_ratio
         is_last      = (i == n_trans - 1)
         play_end_b   = play_start_b + standalone
 

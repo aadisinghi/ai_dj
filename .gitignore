@@ -1,0 +1,385 @@
+data/predictions/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_transitions.csv
+data/predictions/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_transitions.json
+data/predictions/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_weak_transitions.csv
+data/predictions/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_weak_transitions.json
+data/processed/features/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_features.json
+data/processed/features/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_features.npz
+data/processed/labels/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_boundaries.json
+data/processed/manifests/active_learning_queue.csv
+data/processed/manifests/mixes.csv
+data/processed/manifests/transition_review_queue.csv
+data/processed/stems/htdemucs/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro/bass.wav
+data/processed/stems/htdemucs/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro/drums.wav
+data/processed/stems/htdemucs/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro/other.wav
+data/processed/stems/htdemucs/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro/vocals.wav
+dj-remix-engine/.DS_Store
+dj-remix-engine/backend/genre_config.json
+dj-remix-engine/backend/__pycache__/dj_set.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/analyze_beats.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/analyze_harmony.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/classify_genre.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/detect_cues_detr.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/detect_cues.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/export_metadata.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/generate_candidates.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/load_audio.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/render_transition.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/score_candidates.cpython-314.pyc
+dj-remix-engine/backend/core/__pycache__/separate_stems.cpython-314.pyc
+dj-remix-engine/data/.DS_Store
+dj-remix-engine/data/metadata/Aahun Aahun_into_Ishq Shava_drum_bridge.json
+dj-remix-engine/data/metadata/Ahista_into_Jamaican (Bam Bam)_drum_bridge.json
+dj-remix-engine/data/metadata/Alameyo_into_temperatura_drum_bridge.json
+dj-remix-engine/data/metadata/Jamaican (Bam Bam)_into_Aahun Aahun_drum_bridge.json
+dj-remix-engine/data/metadata/Jamaican (Bam Bam)_into_temperatura_drum_bridge.json
+dj-remix-engine/data/metadata/Passionfruit_into_Yamore_drum_bridge.json
+dj-remix-engine/data/metadata/Yamore_into_temperatura_drum_bridge.json
+dj-remix-engine/data/renders/Aahun Aahun_into_Ishq Shava_drum_bridge.wav
+dj-remix-engine/data/renders/Ahista_into_Jamaican (Bam Bam)_drum_bridge.wav
+dj-remix-engine/data/renders/Alameyo_into_temperatura_drum_bridge.wav
+dj-remix-engine/data/renders/Jamaican (Bam Bam)_into_Aahun Aahun_drum_bridge.wav
+dj-remix-engine/data/renders/Jamaican (Bam Bam)_into_temperatura_drum_bridge.wav
+dj-remix-engine/data/renders/Passionfruit_into_Yamore_drum_bridge.wav
+dj-remix-engine/data/renders/SET_AngrejiBeatLyrical__GallanGoodiyaan_F_JeeKarda_SinghIsKi_AajKiRaatFrom_Stre_log.json
+dj-remix-engine/data/renders/SET_AngrejiBeatLyrical__GallanGoodiyaan_F_JeeKarda_SinghIsKi_AajKiRaatFrom_Stre.wav
+dj-remix-engine/data/renders/SET_ChunnariChunnariSo_FullVideo_PappuCan_FISHER-LosingItOff_LYRICALChiggyWiggy_log.json
+dj-remix-engine/data/renders/SET_ChunnariChunnariSo_FullVideo_PappuCan_FISHER-LosingItOff_LYRICALChiggyWiggy.wav
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_BadBunny-NUEVAYoLA_Yamore_Passionfruit_log.json
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_BadBunny-NUEVAYoLA_Yamore_Passionfruit.wav
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_LYRICALChiggyWiggy_EarthWindFire-Sept_BoneyM-RasputinSop_log.json
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_LYRICALChiggyWiggy_EarthWindFire-Sept_BoneyM-RasputinSop.wav
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_MichaelJackson-Don_MarkRonson-UptownF_EarthWindFire-Sept_log.json
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_MichaelJackson-Don_MarkRonson-UptownF_EarthWindFire-Sept.wav
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_Passionfruit_LalalaLumontAfroHo_BadBunny-NUEVAYoLA_log.json
+dj-remix-engine/data/renders/SET_FISHER-LosingItOff_Passionfruit_LalalaLumontAfroHo_BadBunny-NUEVAYoLA.wav
+dj-remix-engine/data/renders/SET_LYRICALChiggyWiggy_FISHER-LosingItOff_AajRaatKaScene-Ful_FullVideo_PappuCan_log.json
+dj-remix-engine/data/renders/SET_LYRICALChiggyWiggy_FISHER-LosingItOff_AajRaatKaScene-Ful_FullVideo_PappuCan.wav
+dj-remix-engine/data/renders/SET_MichaelJackson-Smo_SmoothCriminal2012_MichaelJacksonJust_LoveNeverFeltSoGoo_log.json
+dj-remix-engine/data/renders/SET_MichaelJackson-Smo_SmoothCriminal2012_MichaelJacksonJust_LoveNeverFeltSoGoo.wav
+dj-remix-engine/data/renders/SET_OfftheWall_MichaelJackson-Don_AngrejiBeatLyrical_JeeKarda_SinghIsKi_log.json
+dj-remix-engine/data/renders/SET_OfftheWall_MichaelJackson-Don_AngrejiBeatLyrical_JeeKarda_SinghIsKi.wav
+dj-remix-engine/data/renders/SET_temperatura_Yamore_Jamaican(BamBam)_Alameyo_log.json
+dj-remix-engine/data/renders/SET_temperatura_Yamore_Jamaican(BamBam)_Alameyo.wav
+dj-remix-engine/data/renders/SET_Yamore_FISHER-LosingItOff_Passionfruit_log.json
+dj-remix-engine/data/renders/SET_Yamore_FISHER-LosingItOff_Passionfruit.wav
+dj-remix-engine/data/renders/Yamore_into_temperatura_drum_bridge.wav
+dj-remix-engine/data/stems/htdemucs/_Gallan Goodiyaan_ Full VIDEO Song _ Dil Dhadakne Do _ T-Series/bass.wav
+dj-remix-engine/data/stems/htdemucs/_Gallan Goodiyaan_ Full VIDEO Song _ Dil Dhadakne Do _ T-Series/drums.wav
+dj-remix-engine/data/stems/htdemucs/_Gallan Goodiyaan_ Full VIDEO Song _ Dil Dhadakne Do _ T-Series/other.wav
+dj-remix-engine/data/stems/htdemucs/_Gallan Goodiyaan_ Full VIDEO Song _ Dil Dhadakne Do _ T-Series/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Aahun Aahun/bass.wav
+dj-remix-engine/data/stems/htdemucs/Aahun Aahun/drums.wav
+dj-remix-engine/data/stems/htdemucs/Aahun Aahun/other.wav
+dj-remix-engine/data/stems/htdemucs/Aahun Aahun/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Ki Raat (From _Stree 2_)-Sachin-Jigar, Amitabh Bhattacharya, Madhubanti Bagchi, Divya Kumar/bass.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Ki Raat (From _Stree 2_)-Sachin-Jigar, Amitabh Bhattacharya, Madhubanti Bagchi, Divya Kumar/drums.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Ki Raat (From _Stree 2_)-Sachin-Jigar, Amitabh Bhattacharya, Madhubanti Bagchi, Divya Kumar/other.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Ki Raat (From _Stree 2_)-Sachin-Jigar, Amitabh Bhattacharya, Madhubanti Bagchi, Divya Kumar/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Raat Ka Scene - Full Video _ Jazbaa _ Badshah & Shraddha Pandit _ Diksha Kaushal/bass.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Raat Ka Scene - Full Video _ Jazbaa _ Badshah & Shraddha Pandit _ Diksha Kaushal/drums.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Raat Ka Scene - Full Video _ Jazbaa _ Badshah & Shraddha Pandit _ Diksha Kaushal/other.wav
+dj-remix-engine/data/stems/htdemucs/Aaj Raat Ka Scene - Full Video _ Jazbaa _ Badshah & Shraddha Pandit _ Diksha Kaushal/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Ahista/bass.wav
+dj-remix-engine/data/stems/htdemucs/Ahista/drums.wav
+dj-remix-engine/data/stems/htdemucs/Ahista/other.wav
+dj-remix-engine/data/stems/htdemucs/Ahista/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Alameyo/bass.wav
+dj-remix-engine/data/stems/htdemucs/Alameyo/drums.wav
+dj-remix-engine/data/stems/htdemucs/Alameyo/other.wav
+dj-remix-engine/data/stems/htdemucs/Alameyo/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Angreji Beat (Lyrical Video)_ Yo Yo Honey Singh _ Gippy Grewal _ Rimpy Prince _ Veet Baljit/bass.wav
+dj-remix-engine/data/stems/htdemucs/Angreji Beat (Lyrical Video)_ Yo Yo Honey Singh _ Gippy Grewal _ Rimpy Prince _ Veet Baljit/drums.wav
+dj-remix-engine/data/stems/htdemucs/Angreji Beat (Lyrical Video)_ Yo Yo Honey Singh _ Gippy Grewal _ Rimpy Prince _ Veet Baljit/other.wav
+dj-remix-engine/data/stems/htdemucs/Angreji Beat (Lyrical Video)_ Yo Yo Honey Singh _ Gippy Grewal _ Rimpy Prince _ Veet Baljit/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Bad Bunny - NUEVAYoL Afro house/bass.wav
+dj-remix-engine/data/stems/htdemucs/Bad Bunny - NUEVAYoL Afro house/drums.wav
+dj-remix-engine/data/stems/htdemucs/Bad Bunny - NUEVAYoL Afro house/other.wav
+dj-remix-engine/data/stems/htdemucs/Bad Bunny - NUEVAYoL Afro house/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Boney M. - Rasputin (Sopot Festival 1979)/bass.wav
+dj-remix-engine/data/stems/htdemucs/Boney M. - Rasputin (Sopot Festival 1979)/drums.wav
+dj-remix-engine/data/stems/htdemucs/Boney M. - Rasputin (Sopot Festival 1979)/other.wav
+dj-remix-engine/data/stems/htdemucs/Boney M. - Rasputin (Sopot Festival 1979)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Chunnari Chunnari Song (Lyrical)  Salman Khan, Sushmita Sen  Abhijeet  Biwi No. 1 Movie Songs/bass.wav
+dj-remix-engine/data/stems/htdemucs/Chunnari Chunnari Song (Lyrical)  Salman Khan, Sushmita Sen  Abhijeet  Biwi No. 1 Movie Songs/drums.wav
+dj-remix-engine/data/stems/htdemucs/Chunnari Chunnari Song (Lyrical)  Salman Khan, Sushmita Sen  Abhijeet  Biwi No. 1 Movie Songs/other.wav
+dj-remix-engine/data/stems/htdemucs/Chunnari Chunnari Song (Lyrical)  Salman Khan, Sushmita Sen  Abhijeet  Biwi No. 1 Movie Songs/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Earth, Wind & Fire - September (Official HD Video)/bass.wav
+dj-remix-engine/data/stems/htdemucs/Earth, Wind & Fire - September (Official HD Video)/drums.wav
+dj-remix-engine/data/stems/htdemucs/Earth, Wind & Fire - September (Official HD Video)/other.wav
+dj-remix-engine/data/stems/htdemucs/Earth, Wind & Fire - September (Official HD Video)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/FISHER - Losing It (Official Audio)/bass.wav
+dj-remix-engine/data/stems/htdemucs/FISHER - Losing It (Official Audio)/drums.wav
+dj-remix-engine/data/stems/htdemucs/FISHER - Losing It (Official Audio)/other.wav
+dj-remix-engine/data/stems/htdemucs/FISHER - Losing It (Official Audio)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Full Video_ Pappu Can_t Dance _ Jaane Tu Ya Jaane Na _ Imran Khan _ A.R. Rahman/bass.wav
+dj-remix-engine/data/stems/htdemucs/Full Video_ Pappu Can_t Dance _ Jaane Tu Ya Jaane Na _ Imran Khan _ A.R. Rahman/drums.wav
+dj-remix-engine/data/stems/htdemucs/Full Video_ Pappu Can_t Dance _ Jaane Tu Ya Jaane Na _ Imran Khan _ A.R. Rahman/other.wav
+dj-remix-engine/data/stems/htdemucs/Full Video_ Pappu Can_t Dance _ Jaane Tu Ya Jaane Na _ Imran Khan _ A.R. Rahman/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Ishq Shava/bass.wav
+dj-remix-engine/data/stems/htdemucs/Ishq Shava/drums.wav
+dj-remix-engine/data/stems/htdemucs/Ishq Shava/other.wav
+dj-remix-engine/data/stems/htdemucs/Ishq Shava/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Jamaican (Bam Bam)/bass.wav
+dj-remix-engine/data/stems/htdemucs/Jamaican (Bam Bam)/drums.wav
+dj-remix-engine/data/stems/htdemucs/Jamaican (Bam Bam)/other.wav
+dj-remix-engine/data/stems/htdemucs/Jamaican (Bam Bam)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Jee Karda _ Singh Is Kinng _ Akshay Kumar _ Katrina Kaif Song _ Pritam _ Wedding Da Season/bass.wav
+dj-remix-engine/data/stems/htdemucs/Jee Karda _ Singh Is Kinng _ Akshay Kumar _ Katrina Kaif Song _ Pritam _ Wedding Da Season/drums.wav
+dj-remix-engine/data/stems/htdemucs/Jee Karda _ Singh Is Kinng _ Akshay Kumar _ Katrina Kaif Song _ Pritam _ Wedding Da Season/other.wav
+dj-remix-engine/data/stems/htdemucs/Jee Karda _ Singh Is Kinng _ Akshay Kumar _ Katrina Kaif Song _ Pritam _ Wedding Da Season/vocals.wav
+dj-remix-engine/data/stems/htdemucs/La la la Lumont Afro House/bass.wav
+dj-remix-engine/data/stems/htdemucs/La la la Lumont Afro House/drums.wav
+dj-remix-engine/data/stems/htdemucs/La la la Lumont Afro House/other.wav
+dj-remix-engine/data/stems/htdemucs/La la la Lumont Afro House/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Love Never Felt So Good/bass.wav
+dj-remix-engine/data/stems/htdemucs/Love Never Felt So Good/drums.wav
+dj-remix-engine/data/stems/htdemucs/Love Never Felt So Good/other.wav
+dj-remix-engine/data/stems/htdemucs/Love Never Felt So Good/vocals.wav
+dj-remix-engine/data/stems/htdemucs/LYRICAL Chiggy Wiggy  Blue   Kylie Minogue, Akshay Kumar  Sonu Nigam  A.R. Rahman - T-Series (youtube)/bass.wav
+dj-remix-engine/data/stems/htdemucs/LYRICAL Chiggy Wiggy  Blue   Kylie Minogue, Akshay Kumar  Sonu Nigam  A.R. Rahman - T-Series (youtube)/drums.wav
+dj-remix-engine/data/stems/htdemucs/LYRICAL Chiggy Wiggy  Blue   Kylie Minogue, Akshay Kumar  Sonu Nigam  A.R. Rahman - T-Series (youtube)/other.wav
+dj-remix-engine/data/stems/htdemucs/LYRICAL Chiggy Wiggy  Blue   Kylie Minogue, Akshay Kumar  Sonu Nigam  A.R. Rahman - T-Series (youtube)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars/bass.wav
+dj-remix-engine/data/stems/htdemucs/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars/drums.wav
+dj-remix-engine/data/stems/htdemucs/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars/other.wav
+dj-remix-engine/data/stems/htdemucs/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Don't Stop 'Til You Get Enough (Official Video - Upscaled)/bass.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Don't Stop 'Til You Get Enough (Official Video - Upscaled)/drums.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Don't Stop 'Til You Get Enough (Official Video - Upscaled)/other.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Don't Stop 'Til You Get Enough (Official Video - Upscaled)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Smooth Criminal (Official Video)/bass.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Smooth Criminal (Official Video)/drums.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Smooth Criminal (Official Video)/other.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson - Smooth Criminal (Official Video)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson, Justin Timberlake - Love Never Felt So Good (Official Video)/bass.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson, Justin Timberlake - Love Never Felt So Good (Official Video)/drums.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson, Justin Timberlake - Love Never Felt So Good (Official Video)/other.wav
+dj-remix-engine/data/stems/htdemucs/Michael Jackson, Justin Timberlake - Love Never Felt So Good (Official Video)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Off the Wall/bass.wav
+dj-remix-engine/data/stems/htdemucs/Off the Wall/drums.wav
+dj-remix-engine/data/stems/htdemucs/Off the Wall/other.wav
+dj-remix-engine/data/stems/htdemucs/Off the Wall/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Passionfruit/bass.wav
+dj-remix-engine/data/stems/htdemucs/Passionfruit/drums.wav
+dj-remix-engine/data/stems/htdemucs/Passionfruit/other.wav
+dj-remix-engine/data/stems/htdemucs/Passionfruit/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Smooth Criminal (2012 Remaster)/bass.wav
+dj-remix-engine/data/stems/htdemucs/Smooth Criminal (2012 Remaster)/drums.wav
+dj-remix-engine/data/stems/htdemucs/Smooth Criminal (2012 Remaster)/other.wav
+dj-remix-engine/data/stems/htdemucs/Smooth Criminal (2012 Remaster)/vocals.wav
+dj-remix-engine/data/stems/htdemucs/temperatura/bass.wav
+dj-remix-engine/data/stems/htdemucs/temperatura/drums.wav
+dj-remix-engine/data/stems/htdemucs/temperatura/other.wav
+dj-remix-engine/data/stems/htdemucs/temperatura/vocals.wav
+dj-remix-engine/data/stems/htdemucs/Yamore/bass.wav
+dj-remix-engine/data/stems/htdemucs/Yamore/drums.wav
+dj-remix-engine/data/stems/htdemucs/Yamore/other.wav
+dj-remix-engine/data/stems/htdemucs/Yamore/vocals.wav
+dj-remix-engine/docs/explainer.html
+mixes_by_dj/AFTERAll - Diwali Set ｜ Live @ Mirage, Bangalore ｜ Bollytech ｜ BollyAfro.wav
+Raw_Wavs/_Gallan Goodiyaan_ Full VIDEO Song _ Dil Dhadakne Do _ T-Series.wav
+Raw_Wavs/4 Non Blondes - What's Up (Official Music Video).wav
+Raw_Wavs/50 Cent - In Da Club (Official Music Video).wav
+Raw_Wavs/1001 nuits.wav
+Raw_Wavs/a-ha - Take On Me (Official Video) \[4K].wav
+Raw_Wavs/Aahun Aahun  Full Video Song  Love Aaj Kal  Pritam, Irshad - Sony Music India (youtube).wav
+Raw_Wavs/Aahun Aahun.wav
+Raw_Wavs/Aaj Ki Raat (From _Stree 2_)-Sachin-Jigar, Amitabh Bhattacharya, Madhubanti Bagchi, Divya Kumar.wav
+Raw_Wavs/Aaj Raat Ka Scene - Full Video _ Jazbaa _ Badshah & Shraddha Pandit _ Diksha Kaushal.wav
+Raw_Wavs/Aaloo Chaat.wav
+Raw_Wavs/ABBA - Dancing Queen (Official Music Video).wav
+Raw_Wavs/ABBA - Gimme! Gimme! Gimme! (A Man After Midnight).wav
+Raw_Wavs/AC_DC - Back In Black (Official 4K Video).wav
+Raw_Wavs/AC_DC - Thunderstruck (Official Video).wav
+Raw_Wavs/Adele - Rolling in the Deep (Official Music Video).wav
+Raw_Wavs/Agent Vinod - Pungi - BollywoodMp3Music (youtube).wav
+Raw_Wavs/Ahista.wav
+Raw_Wavs/Alameyo.wav
+Raw_Wavs/Angreji Beat (Lyrical Video)_ Yo Yo Honey Singh _ Gippy Grewal _ Rimpy Prince _ Veet Baljit.wav
+Raw_Wavs/Another Part of Me (2012 Remaster).wav
+Raw_Wavs/Another Part of Me (Single Version).wav
+Raw_Wavs/arey deewani brazilian funk.wav
+Raw_Wavs/Aye Hip Hopper - Ishq Bector.wav
+Raw_Wavs/Bad Bunny - NUEVAYoL (Alex Tolino Afro house Remix).wav
+Raw_Wavs/Bad.wav
+Raw_Wavs/Badli Si Hawa Hai - (Raag.Fm).wav
+Raw_Wavs/Baglami (Edit).wav
+Raw_Wavs/Bahara (I Hate Luv Storys) - (Raag.Fm).wav
+Raw_Wavs/Bang Bang - Tu Meri feat Hrithik Roshan & Katrina Kaif _ Vishal Shekhar _ HD.wav
+Raw_Wavs/Beat It _ State of Shock (Immortal Version).wav
+Raw_Wavs/Beat It.wav
+Raw_Wavs/Bee Gees - Stayin' Alive (Official Video).wav
+Raw_Wavs/BG-I Love You.wav
+Raw_Wavs/Bhaag D.K. Bose, Aandhi Aayi.wav
+Raw_Wavs/Billie Jean.wav
+Raw_Wavs/BL3SS x CamrinWatsin - Kisses ft. bbyclose.wav
+Raw_Wavs/Blondie - Heart Of Glass.wav
+Raw_Wavs/Blue Eyes.wav
+Raw_Wavs/Bon Jovi - It's My Life (Official Music Video).wav
+Raw_Wavs/Bon Jovi - Livin' On A Prayer.wav
+Raw_Wavs/Boney M. - Rasputin (Sopot Festival 1979)_cue_points.json
+Raw_Wavs/Boney M. - Rasputin (Sopot Festival 1979).wav
+Raw_Wavs/Bonnie Tyler - Total Eclipse of the Heart (Turn Around) (Official Video).wav
+Raw_Wavs/Boro Boro.wav
+Raw_Wavs/Break of Dawn.wav
+Raw_Wavs/Butterflies.wav
+Raw_Wavs/Can't Let Her Get Away.wav
+Raw_Wavs/Chaleya (Jawan) - 320Kbps-(Mr-Jat.in).wav
+Raw_Wavs/Chunnari Chunnari Song (Lyrical)  Salman Khan, Sushmita Sen  Abhijeet  Biwi No. 1 Movie Songs.wav
+Raw_Wavs/Coolio - Gangsta's Paradise (feat. L.V.) \[Official Music Video].wav
+Raw_Wavs/Culture Club - Karma Chameleon (Official Music Video).wav
+Raw_Wavs/Cyndi Lauper - Girls Just Want To Have Fun (Official Video).wav
+Raw_Wavs/Daaru Desi - (Raag.Fm).wav
+Raw_Wavs/Daddy Mummy - (Raag.Fm).wav
+Raw_Wavs/Daryl Hall & John Oates - Maneater (Official Video).wav
+Raw_Wavs/Dhan Te Nan Lyrical Video Song _ Kaminey _ Shahid Kapoor, Priyanka Chopra _ Vishal Bharadwaj.wav
+Raw_Wavs/Dilli-6 - DjPunjab.Com.Se.wav
+Raw_Wavs/Don t Be Shy 2.wav
+Raw_Wavs/Dope Shope - Yo Yo Honey Singh.wav
+Raw_Wavs/Eagles - Hotel California (Live 1977) (Official Video) \[HD].wav
+Raw_Wavs/Earth, Wind & Fire - September (Official HD Video)_cue_points.json
+Raw_Wavs/Earth, Wind & Fire - September (Official HD Video).wav
+Raw_Wavs/Eminem - Without Me (Official Music Video).wav
+Raw_Wavs/Europe - The Final Countdown (Official Video).wav
+Raw_Wavs/Eurythmics, Annie Lennox, Dave Stewart - Sweet Dreams (Are Made Of This) (Official Video).wav
+Raw_Wavs/Famax (Edit).wav
+Raw_Wavs/FISHER - Losing It (Official Audio)_cue_points.json
+Raw_Wavs/FISHER - Losing It (Official Audio).wav
+Raw_Wavs/Full Video_ Pappu Can_t Dance _ Jaane Tu Ya Jaane Na _ Imran Khan _ A.R. Rahman.wav
+Raw_Wavs/George Michael - Careless Whisper (Official Video).wav
+Raw_Wavs/Gorillaz - Feel Good Inc. (Official Video).wav
+Raw_Wavs/Gotye - Somebody That I Used To Know (feat. Kimbra) \[Official Music Video].wav
+Raw_Wavs/Gujariya Queen Full Song (audio)  Amit Trivedi  Kangana Ranaut, Raj Kumar Rao.wav
+Raw_Wavs/Guns N' Roses - Sweet Child O' Mine (Official Music Video).wav
+Raw_Wavs/Human Nature.wav
+Raw_Wavs/I Can't Help It.wav
+Raw_Wavs/Immortal Megamix_ Can You Feel It _ Don't Stop 'Til You Get Enough _ Billie Jean_Black or White.wav
+Raw_Wavs/In the Closet.wav
+Raw_Wavs/Invincible.wav
+Raw_Wavs/Ishq Shava.wav
+Raw_Wavs/Jam.wav
+Raw_Wavs/Jamaican (Bam Bam).wav
+Raw_Wavs/Jee Karda _ Singh Is Kinng _ Akshay Kumar _ Katrina Kaif Song _ Pritam _ Wedding Da Season.wav
+Raw_Wavs/Jhol(KoshalWorld.Com).wav
+Raw_Wavs/Kiss - I Was Made For Lovin' You.wav
+Raw_Wavs/Koi Kahe Kehta Rahe Full Song _ Dil Chahta Hai _ Aamir Khan, Akshaye Khanna, Saif Ali Khan.wav
+Raw_Wavs/La la la Lumont Afro House Remix.wav
+Raw_Wavs/Lady Gaga - Poker Face (Official Music Video).wav
+Raw_Wavs/Lady Gaga, Bruno Mars - Die With A Smile (Official Music Video).wav
+Raw_Wavs/Laura Branigan - Self Control (Official Music Video).wav
+Raw_Wavs/Liberian Girl (2012 Remastered Version).wav
+Raw_Wavs/Love Never Felt So Good.wav
+Raw_Wavs/LYRICAL Chiggy Wiggy  Blue   Kylie Minogue, Akshay Kumar  Sonu Nigam  A.R. Rahman - T-Series (youtube)_cue_points.json
+Raw_Wavs/LYRICAL Chiggy Wiggy  Blue   Kylie Minogue, Akshay Kumar  Sonu Nigam  A.R. Rahman - T-Series (youtube).wav
+Raw_Wavs/M.C. Hammer - U Can't Touch This.wav
+Raw_Wavs/Madonna - La Isla Bonita (Official Video).wav
+Raw_Wavs/Man in the Mirror (2012 Remaster).wav
+Raw_Wavs/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars.wav
+Raw_Wavs/Men At Work - Down Under (Official HD Video).wav
+Raw_Wavs/Michael Jackson - Another Part of Me (Official Video).wav
+Raw_Wavs/Michael Jackson - Baby Be Mine (Audio).wav
+Raw_Wavs/Michael Jackson - Bad (Shortened Version).wav
+Raw_Wavs/Michael Jackson - Beat It (Official 4K Video).wav
+Raw_Wavs/Michael Jackson - Billie Jean (Official Video).wav
+Raw_Wavs/Michael Jackson - Black Or White (Official Video - Shortened Version).wav
+Raw_Wavs/Michael Jackson - Blood On The Dance Floor (Official Video).wav
+Raw_Wavs/Michael Jackson - Chicago (Official Audio).wav
+Raw_Wavs/Michael Jackson - Childhood (Official Video).wav
+Raw_Wavs/Michael Jackson - Come Together (Official Video).wav
+Raw_Wavs/Michael Jackson - Dangerous _ MJWE Mix.wav
+Raw_Wavs/Michael Jackson - Dangerous (Audio).wav
+Raw_Wavs/Michael Jackson - Dirty Diana (Official Video).wav
+Raw_Wavs/Michael Jackson - Don't Stop 'Til You Get Enough (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - Earth Song (Official Video).wav
+Raw_Wavs/Michael Jackson - Ghosts (Official Video - Shortened Version).wav
+Raw_Wavs/Michael Jackson - Give In To Me (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - Heal The World (Official Video).wav
+Raw_Wavs/Michael Jackson - Heaven Can Wait (Official Audio).wav
+Raw_Wavs/Michael Jackson - Hold My Hand (Duet with Akon) (Official Video) ft. Akon.wav
+Raw_Wavs/Michael Jackson - Hollywood Tonight (Official Video).wav
+Raw_Wavs/Michael Jackson - Human Nature (Live At Wembley July 16, 1988 (Stereo)).wav
+Raw_Wavs/Michael Jackson - Human Nature (Official Audio).wav
+Raw_Wavs/Michael Jackson - In the Closet (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - It's the Falling in Love (Audio).wav
+Raw_Wavs/Michael Jackson - Jam (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - Leave Me Alone (Official Video).wav
+Raw_Wavs/Michael Jackson - Liberian Girl (Official Video).wav
+Raw_Wavs/Michael Jackson - Man In The Mirror (Official Video).wav
+Raw_Wavs/Michael Jackson - P.Y.T. (Pretty Young Thing) (Official Audio).wav
+Raw_Wavs/Michael Jackson - Remember the Time (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - Rock With You (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - Slave To The Rhythm.wav
+Raw_Wavs/Michael Jackson - Smooth Criminal (Official Video).wav
+Raw_Wavs/Michael Jackson - Stranger In Moscow (Official Video).wav
+Raw_Wavs/Michael Jackson - The Girl Is Mine (Audio).wav
+Raw_Wavs/Michael Jackson - The Way You Make Me Feel (Official Video).wav
+Raw_Wavs/Michael Jackson - They Don't Care About Us.wav
+Raw_Wavs/Michael Jackson - This Is It (Official Video).wav
+Raw_Wavs/Michael Jackson - Thriller (Official Video - Shortened Version).wav
+Raw_Wavs/Michael Jackson - Wanna Be Startin' Somethin' (Audio).wav
+Raw_Wavs/Michael Jackson - Who Is It (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - Will You Be There (Official Video - Upscaled).wav
+Raw_Wavs/Michael Jackson - Workin' Day and Night (Audio).wav
+Raw_Wavs/Michael Jackson - You Are Not Alone (Official Video).wav
+Raw_Wavs/Michael Jackson - You Rock My World (Official Video - Shortened Version).wav
+Raw_Wavs/Michael Jackson, Janet Jackson - Scream (Official Video).wav
+Raw_Wavs/Michael Jackson, Justin Timberlake - Love Never Felt So Good (Official Video).wav
+Raw_Wavs/Michael Jackson, Siedah Garrett - I Just Can't Stop Loving You (Official Audio).wav
+Raw_Wavs/Modern Talking - Cheri Cheri Lady (Official Video).wav
+Raw_Wavs/my_remix.wav
+Raw_Wavs/Nirvana - Smells Like Teen Spirit (Official Music Video).wav
+Raw_Wavs/Off the Wall.wav
+Raw_Wavs/P.Y.T. (Pretty Young Thing).wav
+Raw_Wavs/Passionfruit.wav
+Raw_Wavs/Pharrell Williams - Happy (Official Video).wav
+Raw_Wavs/Queen - Another One Bites the Dust (Official Video).wav
+Raw_Wavs/Queen - Don't Stop Me Now (Official Video).wav
+Raw_Wavs/Queen – Bohemian Rhapsody (Official Video Remastered).wav
+Raw_Wavs/Remember the Time.wav
+Raw_Wavs/Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster).wav
+Raw_Wavs/Robert Glasper Experiment - I Can't Help It (Live on KEXP).wav
+Raw_Wavs/Rock With You.wav
+Raw_Wavs/Say Say Say (Remastered 2015).wav
+Raw_Wavs/Scream.wav
+Raw_Wavs/She's Out of My Life.wav
+Raw_Wavs/Smooth Criminal (2012 Remaster).wav
+Raw_Wavs/Starship - Nothing's Gonna Stop Us Now (Official Music Video) \[HD].wav
+Raw_Wavs/Survivor - Eye Of The Tiger (Official HD Video).wav
+Raw_Wavs/Tears For Fears - Everybody Wants To Rule The World (Official Music Video).wav
+Raw_Wavs/temperatura.wav
+Raw_Wavs/The Jackson 5 _I Want You Back_ on The Ed Sullivan Show.wav
+Raw_Wavs/The Jacksons - Blame It On the Boogie (Official Video).wav
+Raw_Wavs/The Lady in My Life.wav
+Raw_Wavs/The Outfield - Your Love (Official HD Video).wav
+Raw_Wavs/The Police - Every Breath You Take (Official Music Video).wav
+Raw_Wavs/The Way You Make Me Feel (2012 Remaster).wav
+Raw_Wavs/The Way You Make Me Feel.wav
+Raw_Wavs/Thriller.wav
+Raw_Wavs/Toto - Africa (Official HD Video).wav
+Raw_Wavs/Wanna Be Startin' Somethin'.wav
+Raw_Wavs/Wham! - Wake Me Up Before You Go-Go (Official Video).wav
+Raw_Wavs/Whatever Happens.wav
+Raw_Wavs/Whitney Houston - I Wanna Dance With Somebody (Who Loves Me) (Official 4K Video).wav
+Raw_Wavs/Yamore.wav
+Raw_Wavs/You Are Not Alone.wav
+Raw_Wavs/You Rock My World.wav
+reports/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_transitions_diagnostics_unavailable.json
+reports/boundary_detector_eval.json
+reports/previews/afterall_diwali_set_live_mirage_bangalore_bollytech_bollyafro_t001_preview.wav
+src/__pycache__/__init__.cpython-314.pyc
+src/__pycache__/active_learning.cpython-314.pyc
+src/__pycache__/config.cpython-314.pyc
+src/__pycache__/dataset.cpython-314.pyc
+src/__pycache__/evaluate_boundaries.cpython-314.pyc
+src/__pycache__/extract_features.cpython-314.pyc
+src/__pycache__/ingest_mixes.cpython-314.pyc
+src/__pycache__/io_utils.cpython-314.pyc
+src/__pycache__/lyrics_analyzer.cpython-314.pyc
+src/__pycache__/model_boundary_detector.cpython-314.pyc
+src/__pycache__/plot_diagnostics.cpython-314.pyc
+src/__pycache__/postprocess_boundaries.cpython-314.pyc
+src/__pycache__/predict_boundaries.cpython-314.pyc
+src/__pycache__/review_export.cpython-314.pyc
+src/__pycache__/separate_stems.cpython-314.pyc
+src/__pycache__/train_boundary_detector.cpython-314.pyc
+src/__pycache__/weak_label_transitions.cpython-314.pyc

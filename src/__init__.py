@@ -1,0 +1,2 @@
+"""Transition Boundary Detector package."""
+

@@ -1,0 +1,86 @@
+data:
+  input_dir: mixes_by_dj
+  processed_dir: data/processed
+  predictions_dir: data/predictions
+  reports_dir: reports
+
+audio:
+  sample_rate: 44100
+  mono_for_features: true
+  preserve_stereo: true
+  window_seconds: 120
+  hop_seconds: 15
+  feature_fps: 4
+
+features:
+  n_mels: 128
+  n_fft: 2048
+  hop_length: null
+  use_demucs_stems: true
+  use_chroma: true
+  use_tempogram: true
+  use_lyrics: true
+  rolling_windows_seconds:
+    - 2
+    - 4
+    - 8
+    - 16
+    - 32
+
+lyrics:
+  transcript_dir: data/processed/lyrics
+  accepted_formats:
+    - json
+    - lrc
+    - srt
+  enable_language_features: true
+  enable_vibe_features: true
+  language_switch_weight: 0.65
+  vibe_change_weight: 0.35
+
+labels:
+  classes:
+    - normal
+    - transition_start
+    - transition_body
+    - transition_end
+  weak_min_transition_seconds: 12
+  weak_max_transition_seconds: 90
+  weak_min_elevated_seconds: 8
+  weak_peak_percentile: 75
+  weak_peak_distance_seconds: 40
+  weak_candidate_window_seconds: 24
+
+model:
+  architecture: cnn_transformer_temporal_segmentation
+  hidden_dim: 256
+  num_transformer_layers: 4
+  num_attention_heads: 4
+  dropout: 0.15
+  baseline_architecture: cnn_bigru_temporal_segmentation
+
+training:
+  batch_size: 8
+  learning_rate: 0.0003
+  epochs: 80
+  early_stopping_patience: 12
+  class_weighting: true
+  num_workers: 0
+  checkpoint_dir: data/models
+
+postprocessing:
+  min_transition_seconds: 8
+  max_transition_seconds: 120
+  merge_gap_seconds: 5
+  smoothing_seconds: 2
+  min_confidence: 0.35
+  high_confidence_long_transition: 0.82
+
+evaluation:
+  boundary_tolerances_seconds:
+    - 2
+    - 5
+    - 10
+  event_iou_thresholds:
+    - 0.3
+    - 0.5

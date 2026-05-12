@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Remix Engine — Pipeline Explorer</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131c;
+    --surface2: #1a1a28;
+    --border: #2a2a40;
+    --accent: #7c5cfc;
+    --accent2: #fc5c8a;
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --text: #e2e2f0;
+    --muted: #7070a0;
+    --code: #c0b0ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; }
+  header span { color: var(--muted); font-size: .85rem; }
+  .badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: .06em;
+  }
+
+  /* ── Layout ── */
+  .shell {
+    display: flex;
+    flex: 1;
+  }
+
+  /* ── Sidebar ── */
+  nav {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 65px;
+    height: calc(100vh - 65px);
+    overflow-y: auto;
+  }
+  nav .section-label {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--muted);
+    padding: 0 20px 8px;
+    text-transform: uppercase;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .85rem;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+    cursor: pointer;
+  }
+  nav a:hover { color: var(--text); background: var(--surface2); }
+  nav a.active { color: var(--text); border-left-color: var(--accent); background: var(--surface2); }
+  nav a .num {
+    width: 22px; height: 22px;
+    background: var(--surface2);
+    border-radius: 50%;
+    font-size: .72rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  nav a.active .num { background: var(--accent); color: #fff; }
+
+  /* ── Main content ── */
+  main {
+    flex: 1;
+    padding: 40px 48px;
+    max-width: 900px;
+  }
+
+  .step { display: none; }
+  .step.visible { display: block; }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .step-meta h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+  .step-meta .module {
+    font-size: .8rem;
+    color: var(--code);
+    font-family: monospace;
+    background: var(--surface2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .description {
+    line-height: 1.8;
+    color: #c0c0dc;
+    margin-bottom: 32px;
+    font-size: .95rem;
+  }
+
+  /* ── Cards ── */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card h3 {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card.pros h3 { color: var(--green); }
+  .card.cons h3 { color: var(--red); }
+  .card ul { padding-left: 16px; }
+  .card li { font-size: .88rem; line-height: 1.7; color: #b0b0cc; margin-bottom: 4px; }
+
+  /* ── Improvements ── */
+  .improvements {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .improvements h3 {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .improvements ul { padding-left: 16px; }
+  .improvements li { font-size: .88rem; line-height: 1.7; color: #b0b0cc; margin-bottom: 4px; }
+
+  /* ── Flow diagram ── */
+  .flow {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+    font-family: monospace;
+    font-size: .85rem;
+    line-height: 1.9;
+    color: var(--muted);
+    overflow-x: auto;
+  }
+  .flow .hl { color: var(--text); }
+  .flow .acc { color: var(--accent); }
+  .flow .grn { color: var(--green); }
+  .flow .red { color: var(--red); }
+  .flow .ylw { color: var(--yellow); }
+
+  /* ── Code block ── */
+  .code-block {
+    background: #0d0d1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: monospace;
+    font-size: .82rem;
+    line-height: 1.6;
+    color: var(--code);
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .code-block .kw { color: #fc5c8a; }
+  .code-block .str { color: #4ade80; }
+  .code-block .cm { color: #505070; }
+
+  /* ── Nav buttons ── */
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  button {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+  button:hover { opacity: .85; }
+  .btn-prev { background: var(--surface2); color: var(--text); }
+  .btn-next { background: var(--accent); color: #fff; margin-left: auto; }
+  button:disabled { opacity: .3; cursor: not-allowed; }
+
+  /* ── Progress bar ── */
+  .progress {
+    height: 3px;
+    background: var(--border);
+    position: fixed;
+    top: 65px;
+    left: 0;
+    right: 0;
+    z-index: 99;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width .3s ease;
+  }
+
+  /* ── Overview diagram ── */
+  .pipeline-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 32px 0;
+  }
+  .pipe-step {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    cursor: pointer;
+  }
+  .pipe-step:hover .pipe-box { border-color: var(--accent); }
+  .pipe-connector {
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pipe-connector .line { width: 2px; background: var(--border); flex: 1; min-height: 12px; }
+  .pipe-connector .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .pipe-box {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color .15s;
+  }
+  .pipe-box .pnum {
+    width: 28px; height: 28px;
+    background: var(--surface2);
+    border-radius: 6px;
+    font-size: .75rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .pipe-box .ptitle { font-size: .88rem; font-weight: 600; }
+  .pipe-box .pmod { font-size: .75rem; color: var(--muted); font-family: monospace; margin-left: auto; }
+
+  /* ── Severity chips ── */
+  .severity {
+    display: inline-flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: .05em;
+  }
+  .chip.critical { background: #3d1515; color: var(--red); border: 1px solid #6b2020; }
+  .chip.medium   { background: #3d2e0a; color: var(--yellow); border: 1px solid #6b5010; }
+  .chip.minor    { background: #0f2d1a; color: var(--green); border: 1px solid #1a5030; }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🎚</div>
+  <h1>DJ Remix Engine</h1>
+  <span>Pipeline Explorer</span>
+  <div class="badge">12 STEPS</div>
+</header>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="shell">
+
+  <nav id="sidebar">
+    <div class="section-label">Pipeline Steps</div>
+    <a href="#" onclick="goto(0)" id="nav-0" class="active"><span class="num">0</span>Overview</a>
+    <a href="#" onclick="goto(1)" id="nav-1"><span class="num">1</span>Raw WAV Input</a>
+    <a href="#" onclick="goto(2)" id="nav-2"><span class="num">2</span>Deduplication</a>
+    <a href="#" onclick="goto(3)" id="nav-3"><span class="num">3</span>Audio Loading</a>
+    <a href="#" onclick="goto(4)" id="nav-4"><span class="num">4</span>Beat Analysis</a>
+    <a href="#" onclick="goto(5)" id="nav-5"><span class="num">5</span>Harmonic Analysis</a>
+    <a href="#" onclick="goto(6)" id="nav-6"><span class="num">6</span>Song Ordering</a>
+    <a href="#" onclick="goto(7)" id="nav-7"><span class="num">7</span>CUE-DETR Detection</a>
+    <a href="#" onclick="goto(8)" id="nav-8"><span class="num">8</span>Stem Separation</a>
+    <a href="#" onclick="goto(9)" id="nav-9"><span class="num">9</span>Cue Selection</a>
+    <a href="#" onclick="goto(10)" id="nav-10"><span class="num">10</span>Candidates & Scoring</a>
+    <a href="#" onclick="goto(11)" id="nav-11"><span class="num">11</span>Transition Rendering</a>
+    <a href="#" onclick="goto(12)" id="nav-12"><span class="num">12</span>Set Assembly</a>
+  </nav>
+
+  <main>
+
+    <!-- ── Step 0: Overview ── -->
+    <div class="step visible" id="step-0">
+      <div class="step-header">
+        <div class="step-num">🗺</div>
+        <div class="step-meta">
+          <h2>Full Pipeline Overview</h2>
+          <span class="module">dj_set.py → core/*</span>
+        </div>
+      </div>
+      <p class="description">
+        This is your end-to-end view of every process that runs between a raw WAV file on disk and the final mixed set WAV. Click any step in the diagram or the sidebar to dive into it. Each step has a description of what it does, what's working, what's broken, and what should be fixed next.
+      </p>
+      <div class="pipeline-diagram">
+        <div class="pipe-step" onclick="goto(1)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">1</div><div class="ptitle">Raw WAV Input</div><div class="pmod">Raw_Wavs/</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(2)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">2</div><div class="ptitle">Library Scan & Deduplication</div><div class="pmod">_dedup()</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(3)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">3</div><div class="ptitle">Audio Loading & Normalization</div><div class="pmod">load_audio.py</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(4)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">4</div><div class="ptitle">Beat Analysis</div><div class="pmod">analyze_beats.py</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(5)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">5</div><div class="ptitle">Harmonic Analysis</div><div class="pmod">analyze_harmony.py</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(6)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">6</div><div class="ptitle">Song Ordering</div><div class="pmod">order_songs_greedy()</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(7)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">7</div><div class="ptitle">CUE-DETR Detection</div><div class="pmod">detect_cues_detr.py</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(8)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">8</div><div class="ptitle">Stem Separation</div><div class="pmod">separate_stems.py</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(9)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">9</div><div class="ptitle">Exit & Entry Cue Selection</div><div class="pmod">_find_exit/entry_cue()</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(10)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">10</div><div class="ptitle">Candidates & Scoring</div><div class="pmod">generate_candidates.py</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(11)">
+          <div class="pipe-connector"><div class="dot"></div><div class="line"></div></div>
+          <div class="pipe-box"><div class="pnum">11</div><div class="ptitle">Transition Rendering</div><div class="pmod">render_transition.py</div></div>
+        </div>
+        <div class="pipe-step" onclick="goto(12)">
+          <div class="pipe-connector"><div class="dot"></div></div>
+          <div class="pipe-box"><div class="pnum">12</div><div class="ptitle">Set Assembly → Final WAV</div><div class="pmod">build_set()</div></div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" disabled>← Previous</button>
+        <button class="btn-next" onclick="goto(1)">Start Walkthrough →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 1 ── -->
+    <div class="step" id="step-1">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-meta">
+          <h2>Raw WAV Input</h2>
+          <span class="module">Raw_Wavs/ · ~182 files</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip medium">LOUDNESS INCONSISTENCY</span>
+        <span class="chip medium">DUPLICATE FILES</span>
+        <span class="chip minor">NO METADATA</span>
+      </div>
+      <p class="description">Every track starts as a WAV file in <code>Raw_Wavs/</code>. The directory holds ~182 files at 44.1 kHz stereo, all sourced from YouTube downloads. File names are unstructured — no BPM tag, no key tag, no cue markers exist. The only information available at this stage is the audio waveform and whatever is in the filename string.</p>
+      <div class="flow">
+        <span class="acc">Raw_Wavs/</span><br>
+        ├── <span class="hl">FISHER - Losing It (Official Audio).wav</span>  <span class="grn">✓ clean</span><br>
+        ├── <span class="hl">Michael Jackson - Beat It (Official 4K Video).wav</span><br>
+        ├── <span class="hl">Michael Jackson - Beat It.wav</span>  <span class="red">⚠ duplicate</span><br>
+        ├── <span class="hl">Beat It.wav</span>  <span class="red">⚠ duplicate</span><br>
+        └── <span class="muted">... 179 more files</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>WAV is lossless — no codec artefacts</li>
+            <li>No variable bit-rate surprises</li>
+            <li>No decoding overhead during analysis</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>YouTube-ripped files have wildly inconsistent loudness</li>
+            <li>Many duplicate versions of the same track</li>
+            <li>Some files are mono summed to fake stereo</li>
+            <li>Intro/outro silence lengths vary unpredictably</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Normalise the library with EBU R128 / LUFS once, store loudness metadata in a sidecar JSON</li>
+          <li>Use AcoustID or MusicBrainz fingerprinting to detect duplicates regardless of filename</li>
+          <li>Store canonical quality rank per song (bit depth × sample rate) so the best version is always kept</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(0)">← Previous</button>
+        <button class="btn-next" onclick="goto(2)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 2 ── -->
+    <div class="step" id="step-2">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-meta">
+          <h2>Library Scan & Deduplication</h2>
+          <span class="module">dj_set.py · _dedup() · _canonical_title()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip medium">BRITTLE REGEX</span>
+        <span class="chip medium">QUALITY BLIND</span>
+      </div>
+      <p class="description">After scanning the directory for audio files, <code>_dedup()</code> collapses duplicates using <code>_canonical_title()</code> — a function that strips parenthetical suffixes like <code>(Official Video)</code>, <code>(2012 Remaster)</code>, <code>[4K]</code>, YouTube-style separators, and leading artist prefixes. Only the first occurrence (alphabetically) survives. Dedup is skipped entirely when <code>--songs</code> is passed manually.</p>
+      <div class="code-block">
+<span class="cm"># _canonical_title() strips these patterns:</span>
+<span class="kw">re</span>.sub(<span class="str">r'\s*\([^)]*\)'</span>, <span class="str">''</span>, s)   <span class="cm"># (Official Video), (Audio)...</span>
+<span class="kw">re</span>.sub(<span class="str">r'\s*\[[^\]]*\]'</span>, <span class="str">''</span>, s)   <span class="cm"># [4K], [HD]...</span>
+<span class="kw">re</span>.sub(<span class="str">r'\s*[_|]\s*.+$'</span>, <span class="str">''</span>, s)    <span class="cm"># _ Channel, | Label</span>
+<span class="kw">re</span>.sub(<span class="str">r'^[^-]+-\s*'</span>, <span class="str">''</span>, s)        <span class="cm"># "Artist - "</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>Fast — pure string ops, no external calls</li>
+            <li>Handles most common YouTube naming patterns</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Keeps the alphabetically-first file, not the highest quality</li>
+            <li>Misses duplicates with completely different filenames</li>
+            <li>Skipped when --songs is passed — allows accidental duplicates</li>
+            <li>Brittle on edge cases like "State of Shock / Beat It"</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>AcoustID audio fingerprinting catches same-song duplicates regardless of filename</li>
+          <li>Score duplicates by (sample_rate × bit_depth) and keep the best version</li>
+          <li>Always dedup even when --songs is used, with a warning if a chosen song was deduplicated away</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(1)">← Previous</button>
+        <button class="btn-next" onclick="goto(3)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 3 ── -->
+    <div class="step" id="step-3">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-meta">
+          <h2>Audio Loading & Normalization</h2>
+          <span class="module">core/load_audio.py · load_and_normalize_audio()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">WRONG LOUDNESS STANDARD</span>
+        <span class="chip minor">MONO HANDLING</span>
+      </div>
+      <p class="description">Every audio file is resampled to 44 100 Hz and loaded as both a <code>(2, N)</code> stereo float32 array for rendering and a <code>(N,)</code> mono float32 array for analysis. If <code>normalize=True</code> (the default), both arrays are peak-normalised so the loudest sample equals ±1.0. This is applied independently per track before any mixing happens.</p>
+      <div class="code-block">
+<span class="cm"># Peak normalisation — wrong for DJ use</span>
+peak = <span class="kw">float</span>(np.max(np.abs(y_stereo)))
+<span class="kw">if</span> peak > 1e-8:
+    y_stereo = y_stereo / peak   <span class="cm"># EDM + live recording both hit 1.0</span>
+    y_mono   = y_mono   / (np.max(np.abs(y_mono)) + 1e-8)
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>Fixed 44.1 kHz eliminates downstream resampling complexity</li>
+            <li>Prevents loud tracks from dominating in the raw waveform comparison</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Peak norm ≠ perceived loudness — a compressed EDM hit and a dynamic live recording both peak at 1.0 but sound wildly different in a mix</li>
+            <li>Mono files are silently duplicated to fake stereo — stereo image is lost</li>
+            <li>No loudness metadata stored for use later in the set assembly normalisation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Switch to EBU R128 / LUFS target normalisation using pyloudnorm</li>
+          <li>Detect and flag true mono vs. fake stereo files separately</li>
+          <li>Store integrated loudness (LUFS) in the track dict so assembly can match levels precisely</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(2)">← Previous</button>
+        <button class="btn-next" onclick="goto(4)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 4 ── -->
+    <div class="step" id="step-4">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-meta">
+          <h2>Beat Analysis</h2>
+          <span class="module">core/analyze_beats.py · analyze_beats()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">WRONG BPM ON COMPLEX TRACKS</span>
+        <span class="chip critical">FAKE DOWNBEATS</span>
+      </div>
+      <p class="description">The mono signal is passed to <code>librosa.beat.beat_track()</code> at hop length 512, which returns an estimated global BPM and a list of beat frame indices. These are converted to timestamps. Downbeats are faked as every 4th beat from wherever the tracker happened to start. An onset strength envelope is also stored for later use.</p>
+      <div class="code-block">
+tempo, beat_frames = librosa.beat.beat_track(y=y, sr=sr, hop_length=<span class="str">512</span>)
+beat_times = librosa.frames_to_time(beat_frames, sr=sr, hop_length=<span class="str">512</span>)
+downbeats  = beat_times[<span class="str">::4</span>]   <span class="cm"># ← NOT real downbeat detection</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>Fast and dependency-free</li>
+            <li>Reliable on clean 4/4 house, pop, and disco at consistent tempo</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Fails on rubato intros, half-time feels, double-time sections</li>
+            <li>Returns one global BPM — misses tempo changes within a track</li>
+            <li>The [::4] downbeat is not real downbeat detection — it's offset by 0–3 beats from the actual bar start</li>
+            <li>For Rasputin-style tracks with irregular phrasing, beat grid is completely wrong</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Use Madmom's RNN beat tracker + DBN decoder for true downbeat detection</li>
+          <li>Detect tempo changes and store a per-section BPM map</li>
+          <li>Add a confidence score — if BPM confidence is low, flag the track so the mixer avoids it as a transition partner</li>
+          <li>Cache the beat grid per file (it's expensive and never changes)</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(3)">← Previous</button>
+        <button class="btn-next" onclick="goto(5)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 5 ── -->
+    <div class="step" id="step-5">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-meta">
+          <h2>Harmonic Analysis</h2>
+          <span class="module">core/analyze_harmony.py · estimate_key_chroma()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">NO MAJOR/MINOR DISTINCTION</span>
+        <span class="chip medium">WHOLE-SONG AVERAGE</span>
+      </div>
+      <p class="description">The key is detected by computing a CQT chroma feature and returning the pitch class with the highest mean energy across the entire track. Pairwise harmonic compatibility is the cosine similarity between the two mean chroma vectors. This number contributes 40 % of the pairwise ordering score.</p>
+      <div class="code-block">
+chroma = librosa.feature.chroma_cqt(y=y, sr=sr)
+key    = KEY_NAMES[np.argmax(np.mean(chroma, axis=<span class="str">1</span>))]   <span class="cm"># pitch class only, no mode</span>
+
+<span class="cm"># C major and C minor both return "C" — they will sound dissonant together</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>CQT chroma is timbre-robust and works across genres</li>
+            <li>Cosine similarity is a natural distance for pitch-class distributions</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>No major/minor detection — C major and C minor score identically but sound dissonant together</li>
+            <li>Mean chroma smears modulations — a track that moves from Am to C at the bridge appears as a blend of both</li>
+            <li>The outro section's key (what the listener actually hears exiting) is buried in the average</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Use Krumhansl-Kessler profiles to detect major vs. minor separately</li>
+          <li>Implement the Camelot Wheel — adjacent keys on the wheel are harmonically safe, incompatible keys are penalised</li>
+          <li>Analyse the outro section's key independently (last 30 s) and use that for exit scoring</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(4)">← Previous</button>
+        <button class="btn-next" onclick="goto(6)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 6 ── -->
+    <div class="step" id="step-6">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div class="step-meta">
+          <h2>Song Ordering</h2>
+          <span class="module">dj_set.py · order_songs_greedy()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">GREEDY = SUBOPTIMAL</span>
+        <span class="chip medium">NO ENERGY ARC</span>
+        <span class="chip medium">HARDCODED WEIGHTS</span>
+      </div>
+      <p class="description">A full pairwise compatibility matrix is built: each pair scores <code>0.60 × BPM_compat + 0.40 × chroma_similarity</code>. Pairs with BPM difference &gt;15 % score zero. The algorithm starts from the track with the highest mean outgoing score (or a user-pinned track) and greedily appends the best remaining neighbour at each step. The <code>--first-song</code> flag pins song 1 while the algorithm fills the rest.</p>
+      <div class="flow">
+        <span class="cm">Compatibility matrix (all pairs)</span><br>
+        FISHER → Chiggy Wiggy  : <span class="grn">0.91</span>  (same BPM, same key)<br>
+        FISHER → September      : <span class="grn">0.88</span><br>
+        FISHER → Rasputin       : <span class="grn">0.87</span><br>
+        <span class="muted">... (greedy picks highest at each step)</span><br><br>
+        <span class="acc">Result: FISHER → Chiggy Wiggy → September → Rasputin</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>O(n²) matrix + O(n) traversal — fast even on 182 tracks</li>
+            <li>BPM + harmonic covers the two most important DJ compatibility axes</li>
+            <li>--first-song pin gives user control without losing the rest</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Greedy is provably suboptimal — can paint itself into a terrible last transition</li>
+            <li>No energy arc: no concept of build → peak → cooldown</li>
+            <li>60/40 BPM/harmonic weights are invented, not learned from data</li>
+            <li>All 126 BPM tracks cluster together regardless of genre or feel</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Replace greedy with beam search or held-Karp DP for sets up to ~20 tracks</li>
+          <li>Add an energy/danceability feature (Essentia or RMS-based) as a third ordering axis</li>
+          <li>Model a desired energy arc and score orderings against it</li>
+          <li>Learn the 60/40 weights from human-rated DJ sets</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(5)">← Previous</button>
+        <button class="btn-next" onclick="goto(7)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 7 ── -->
+    <div class="step" id="step-7">
+      <div class="step-header">
+        <div class="step-num">7</div>
+        <div class="step-meta">
+          <h2>CUE-DETR Detection</h2>
+          <span class="module">core/detect_cues_detr.py · detect_cue_points()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">EDM-BIASED MODEL</span>
+        <span class="chip medium">CLUSTER GAP IS FIXED</span>
+        <span class="chip minor">CACHED AFTER FIRST RUN</span>
+      </div>
+      <p class="description">Each selected track's audio is converted to a mel-spectrogram, rendered as a viridis RGB image, and passed through a sliding-window DETR object-detection model (<code>disco-eth/cue-detr</code>) that was trained to find DJ cue points in EDM. Raw detections (typically 100–170 tightly grouped bounding boxes) are peak-filtered, then clustered with a fixed 3-second gap — the median of each cluster becomes one cue point. Results are cached in a JSON sidecar file.</p>
+      <div class="flow">
+        <span class="hl">WAV → mel-spectrogram → RGB image</span><br>
+        <span class="acc">↓ sliding window (355px, 75% overlap, 123 windows)</span><br>
+        <span class="hl">DETR object detection → 121 raw bounding boxes</span><br>
+        <span class="acc">↓ peak filter (height=0.4, distance=8)</span><br>
+        <span class="hl">→ cluster (gap=3s, median per cluster)</span><br>
+        <span class="grn">→ 21 clean cue points saved to JSON ✓</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>Trained on real DJ annotations — finds genuine structural boundaries</li>
+            <li>Finds drops, breakdowns, and bridges that signal-based heuristics miss</li>
+            <li>Cache means the expensive inference runs only once per track</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Model was trained on EDM — misfires on Bollywood, live recordings, Rasputin</li>
+            <li>3-second cluster gap is a magic number — too coarse for fine-grained phrase alignment</li>
+            <li>No role labels — can't distinguish "intro end" from "drop" from "outro start"</li>
+            <li>Cues are not snapped to beat or bar boundaries</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Fine-tune the model on Bollywood and live-recording spectrograms</li>
+          <li>Snap every cue to the nearest detected downbeat so it always lands on a bar boundary</li>
+          <li>Classify cues by role: intro-end, first-drop, main-body, outro-start — use role-specific cues for entry vs. exit selection</li>
+          <li>Expose start/body-start/body-end/end zone per cue, matching the label JSON format already in the project</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(6)">← Previous</button>
+        <button class="btn-next" onclick="goto(8)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 8 ── -->
+    <div class="step" id="step-8">
+      <div class="step-header">
+        <div class="step-num">8</div>
+        <div class="step-meta">
+          <h2>Stem Separation (Demucs)</h2>
+          <span class="module">core/separate_stems.py · run_demucs() · htdemucs</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip medium">STEM BLEED ON COMPRESSED EDM</span>
+        <span class="chip medium">SLOW ON CPU</span>
+        <span class="chip minor">CACHED</span>
+      </div>
+      <p class="description">Each of the 4 selected tracks is separated into <code>drums</code>, <code>bass</code>, <code>vocals</code>, and <code>other</code> stems using the <code>htdemucs</code> model via the Demucs Python API. The model runs on MPS (Apple Silicon) when available, CPU otherwise. All four stems are stored as WAV files and loaded fully into RAM. If stems already exist on disk they are skipped entirely.</p>
+      <div class="flow">
+        <span class="hl">track.wav (44.1 kHz stereo)</span><br>
+        <span class="acc">↓ htdemucs (MPS / CPU, ~3–8× real-time on CPU)</span><br>
+        ├── <span class="grn">drums.wav</span><br>
+        ├── <span class="grn">bass.wav</span><br>
+        ├── <span class="grn">vocals.wav</span><br>
+        └── <span class="grn">other.wav</span><br>
+        <span class="muted">→ data/stems/htdemucs/&lt;song_stem&gt;/</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>htdemucs is state-of-the-art — drums and bass stems are clean on most material</li>
+            <li>Stem-level control enables per-instrument gain automation during transitions</li>
+            <li>Disk cache means separation only runs once per track</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Bleed between vocals and "other" is common on dense mixes</li>
+            <li>Drum stem on compressed EDM (FISHER) contains melodic bleed</li>
+            <li>CPU inference is 3–8× real-time — very slow for new tracks</li>
+            <li>All 4 stems loaded into RAM simultaneously — memory expensive for long tracks</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Switch to htdemucs_ft (fine-tuned) for better vocal separation</li>
+          <li>Stream stems in chunks during transition rendering instead of loading everything into RAM</li>
+          <li>Add a per-stem bleed score and down-weight unreliable stems in the gain automation</li>
+          <li>Run separation in parallel (background process) during song ordering</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(7)">← Previous</button>
+        <button class="btn-next" onclick="goto(9)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 9 ── -->
+    <div class="step" id="step-9">
+      <div class="step-header">
+        <div class="step-num">9</div>
+        <div class="step-meta">
+          <h2>Exit & Entry Cue Selection</h2>
+          <span class="module">dj_set.py · _find_exit_cue() · _find_entry_cue()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">NEAREST-CUE IS NAIVE</span>
+        <span class="chip critical">ENTRY PICKS WRONG MOMENT</span>
+        <span class="chip minor">FALLS BACK TO BEAT IF NO DETR</span>
+      </div>
+      <p class="description">This step picks exactly where song A hands off and where song B starts playing in the mix. The method has changed once already — understanding <em>both</em> approaches explains why transitions still aren't landing on the right beats.</p>
+
+      <!-- Method toggle -->
+      <div style="display:flex;gap:8px;margin-bottom:20px;">
+        <button onclick="showMethod('old')" id="btn-old" style="background:var(--surface2);color:var(--text);font-size:.8rem;padding:6px 14px;border-radius:6px;border:1px solid var(--border);">Previous method</button>
+        <button onclick="showMethod('new')" id="btn-new" style="background:var(--accent);color:#fff;font-size:.8rem;padding:6px 14px;border-radius:6px;border:none;">Current method</button>
+      </div>
+
+      <!-- OLD METHOD -->
+      <div id="method-old" style="display:none;">
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:20px;font-size:.82rem;color:var(--muted);font-style:italic;">
+          Two-stage system: <code>detect_cues.py → detect_cue_zones()</code> ran first to produce 5 named cues, then <code>_find_exit_cue()</code> ran separately to find the best beat near the target time. Each transition strategy used a different named cue.
+        </div>
+
+        <p class="description" style="margin-bottom:8px;"><strong style="color:var(--text)">Stage 1 — <code>core/detect_cues.py · detect_cue_zones()</code></strong></p>
+        <p class="description" style="margin-bottom:16px;">
+          Ran on all Demucs stem RMS arrays and produced <strong>5 named cue times</strong>, all snapped to the nearest detected beat. It searched fixed percentage windows of the track duration — 40–75% for track A exits, 5–30% for track B entries.
+        </p>
+
+        <div class="code-block">
+<span class="cm"># Track A — search 40%–75% of track duration</span>
+safe_exit    = best downbeat scored: (1−vocal) × <span class="str">0.65</span> + drum × <span class="str">0.35</span>
+drum_outro   = frame with highest drum RMS in window
+low_vocal    = frame with lowest vocal RMS in window
+
+<span class="cm"># Track B — search 5%–30% of track duration</span>
+groove_start = frame with highest drum RMS in window
+vocal_entry  = first frame where vocal RMS > <span class="str">15%</span> of peak
+        </div>
+
+        <p class="description" style="margin-bottom:8px;margin-top:16px;"><strong style="color:var(--text)">Key insight: each strategy used a different cue</strong></p>
+        <div class="flow" style="margin-bottom:16px;">
+          <span class="hl">bass_swap</span>   → exit at <span class="grn">safe_exit</span>   / entry at <span class="grn">groove_start</span><br>
+          <span class="hl">drum_bridge</span> → exit at <span class="grn">drum_outro</span>  / entry at <span class="grn">groove_start</span><br>
+          <span class="hl">echo_out</span>    → exit at <span class="grn">low_vocal</span>   / entry at <span class="grn">groove_start</span><br>
+          <span class="muted">→ 3 candidates with genuinely different exit times, not just different gain curves</span>
+        </div>
+
+        <p class="description" style="margin-bottom:8px;"><strong style="color:var(--text)">Stage 2 — <code>dj_set.py · _find_exit_cue()</code></strong></p>
+        <p class="description" style="margin-bottom:16px;">
+          Ran independently of Stage 1. Scored every detected beat in a ±20-second window around the standalone target time using vocal quietness (55%) + drum presence (25%) + proximity to target (20%). Hard-rejected any beat with vocal RMS ≥ 0.25 to avoid cutting mid-phrase. Expanded the window to ±40 s, ±60 s, then the whole track if no beat passed. <code>_find_entry_cue()</code> simply returned the first beat after 2 s.
+        </p>
+        <div class="code-block">
+<span class="cm"># _find_exit_cue — score every beat near target_s</span>
+score = (1.0 - local_v) * <span class="str">0.55</span>   <span class="cm"># low vocal activity</span>
+      + local_d          * <span class="str">0.25</span>   <span class="cm"># drum presence</span>
+      + proximity        * <span class="str">0.20</span>   <span class="cm"># closeness to target</span>
+<span class="kw">if</span> local_v >= <span class="str">0.25</span>: <span class="kw">continue</span>    <span class="cm"># hard reject mid-phrase</span>
+
+<span class="cm"># _find_entry_cue — no structural awareness</span>
+<span class="kw">return</span> float(beat_times[beat_times >= <span class="str">2.0</span>][<span class="str">0</span>])
+        </div>
+
+        <div class="cards">
+          <div class="card pros">
+            <h3>✓ Pros</h3>
+            <ul>
+              <li>No external model — all from Demucs stems already computed</li>
+              <li>5 named cues gave each strategy a meaningfully different exit time</li>
+              <li>Downbeat snap in detect_cue_zones() ensured bar-boundary alignment</li>
+              <li>Hard vocal-reject genuinely prevented mid-phrase cuts</li>
+              <li>Progressive window expansion always found something</li>
+            </ul>
+          </div>
+          <div class="card cons">
+            <h3>✗ Cons</h3>
+            <ul>
+              <li>Fixed 40–75% and 5–30% windows broke on non-standard track structures</li>
+              <li>All three exit cues competed for the same narrow region of the track</li>
+              <li>65/35 and 55/25/20 weights were completely invented</li>
+              <li>Stage 1 and Stage 2 were inconsistent and unaware of each other</li>
+              <li>groove_start used highest drum RMS — often a loud mid-song chorus, not the real intro groove</li>
+              <li>_find_entry_cue() had zero structural awareness — always the first beat after 2 s</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW METHOD -->
+      <div id="method-new">
+        <p class="description" style="margin-bottom:16px;">
+          <code>_find_exit_cue()</code> now picks the CUE-DETR cue point nearest (in seconds) to the computed target time <code>standalone_start + standalone_duration</code>. <code>_find_entry_cue()</code> returns the first detected cue point at or after 2 seconds. Both fall back to nearest beat if no DETR cues exist. Exit cues for middle tracks use the exact standalone segment end — no searching — to guarantee position continuity.
+        </p>
+        <div class="flow">
+          <span class="cm">Target exit time = standalone_start + 36s</span><br>
+          <span class="acc">↓ find nearest CUE-DETR cue</span><br>
+          FISHER cues: <span class="hl">0.2, 15.5, 30.7, 45.3, 61.6 ...</span><br>
+          Target = 36s → nearest = <span class="grn">30.7s</span>  <span class="ylw">(5.3s off — closest structural boundary)</span><br><br>
+          <span class="cm">Entry cue = first cue after 2s</span><br>
+          Chiggy Wiggy cues: <span class="hl">1.5, 9.1, 14.0 ...</span><br>
+          Entry = <span class="grn">9.1s</span>  <span class="ylw">(skips the first 9s of intro)</span>
+        </div>
+        <div class="cards">
+          <div class="card pros">
+            <h3>✓ Pros</h3>
+            <ul>
+              <li>Structural boundaries from the model — drops, breakdowns, section ends</li>
+              <li>Exit for middle tracks is exact — no position jumps at the crossfade</li>
+              <li>Simpler code; cue selection is a single nearest-neighbour lookup</li>
+            </ul>
+          </div>
+          <div class="card cons">
+            <h3>✗ Cons</h3>
+            <ul>
+              <li>Nearest cue can be 10–15s from target if cues are sparse in that region</li>
+              <li>Entry always picks the first cue after 2s — can land on a harsh drop</li>
+              <li>No cue role awareness — "intro-end" and "main drop" treated identically</li>
+              <li>No maximum deviation limit — a 30s-off cue will still be used</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Classify cues by role (intro-end, first-drop, outro-start) and use role-specific cues for entry vs. exit</li>
+          <li>Add a ±8-bar max deviation: if no cue is within 8 bars of target, fall back to beat and log a warning</li>
+          <li>Snap selected cue to the nearest downbeat for beat-accurate alignment</li>
+          <li>Combine old vocal-quiet check with new structural cues — structural AND quiet is the ideal exit</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(8)">← Previous</button>
+        <button class="btn-next" onclick="goto(10)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 10 ── -->
+    <div class="step" id="step-10">
+      <div class="step-header">
+        <div class="step-num">10</div>
+        <div class="step-meta">
+          <h2>Transition Candidates & Scoring</h2>
+          <span class="module">core/generate_candidates.py · core/score_candidates.py</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">SAME CUES FOR ALL STRATEGIES</span>
+        <span class="chip medium">HARDCODED WEIGHTS</span>
+        <span class="chip medium">ONLY 3 STRATEGIES</span>
+      </div>
+      <p class="description">Three candidate dicts are generated — one per strategy (<code>bass_swap</code>, <code>drum_bridge</code>, <code>echo_out</code>) — all sharing the same exit and entry cue times. The stretch ratio is <code>bpm_a / bpm_b</code>. Vocal clash (overlap of normalised vocal RMS in the window) is computed per candidate. Scoring weights: BPM stretch 35 %, harmonic similarity 30 %, strategy bonus 12 %, transition length 10 %, minus vocal clash 20 %, bass conflict 10 %.</p>
+      <div class="code-block">
+score = bpm_score         <span class="cm"># 0.35 weight</span>
+      + harmonic * 0.30
+      + strategy_bonus     <span class="cm"># drum_bridge=0.12, bass_swap=0.10, echo_out=0.08</span>
+      + length_score       <span class="cm"># 0.10 for 24–48s</span>
+      - vocal_clash * 0.20
+      - bass_conflict * 0.10
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>Three strategies cover the most common real-world DJ transition types</li>
+            <li>Vocal clash penalty prevents two vocal tracks from singing simultaneously</li>
+            <li>Deterministic and fast — no ML inference at this stage</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>All 3 candidates share identical cue times — only the gain curve differs</li>
+            <li>Strategy bonus always prefers drum_bridge → every set sounds the same</li>
+            <li>Weights invented, not learned from human ratings</li>
+            <li>Missing the most common house strategy: high-pass filter sweep</li>
+            <li>Bass conflict score is always 0.0 — never computed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Generate candidates across multiple cue-time combinations per strategy</li>
+          <li>Actually compute bass conflict from the bass stem RMS overlap</li>
+          <li>Add a filter-sweep strategy (high-pass A out while HPFing B in) — the most common house transition</li>
+          <li>Learn scoring weights from a dataset of rated DJ transitions</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(9)">← Previous</button>
+        <button class="btn-next" onclick="goto(11)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 11 ── -->
+    <div class="step" id="step-11">
+      <div class="step-header">
+        <div class="step-num">11</div>
+        <div class="step-meta">
+          <h2>Transition Rendering</h2>
+          <span class="module">core/render_transition.py · render_transition()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">PHASE VOCODER ARTEFACTS</span>
+        <span class="chip critical">GAIN CURVES NOT BEAT-ALIGNED</span>
+        <span class="chip medium">FIXED STEM SCALE FACTOR</span>
+      </div>
+      <p class="description">The transition window is built stem by stem: track A's stems are extracted from the exit cue, track B's are extracted from the entry cue and time-stretched by <code>bpm_a/bpm_b</code> using librosa's phase vocoder. Fixed piecewise/sigmoid gain envelopes automate each stem independently. An adaptive hold is applied: when A's drums overlap with B's drums, B's gain freezes at its current level rather than continuing to ramp up. Strategy effects (HPF, reverb) are applied, then stems are summed, compressed, and limited.</p>
+      <div class="flow">
+        <span class="hl">A stems @ exit_cue  +  B stems @ entry_cue</span><br>
+        <span class="acc">↓ time-stretch B by (bpm_a / bpm_b)</span><br>
+        <span class="acc">↓ apply per-stem gain curves (piecewise linear)</span><br>
+        <span class="acc">↓ adaptive hold at beat-overlay point</span><br>
+        <span class="acc">↓ strategy FX (HPF / reverb)</span><br>
+        <span class="acc">↓ sum A + B  ×  0.45</span><br>
+        <span class="acc">↓ compressor (−12 dB, 3:1)  +  limiter (−1 dBFS)</span><br>
+        <span class="grn">→ 32-second transition WAV</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>Stem-level automation is far above a simple volume crossfade</li>
+            <li>Adaptive B hold stops B from chasing A's declining energy</li>
+            <li>Per-stem compressor and limiter prevent clipping</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Phase vocoder produces metallic artefacts at &gt;5% stretch — audible on 9% (September)</li>
+            <li>Gain curve breakpoints are wall-clock fractions, not beat-aligned — a gain change lands mid-beat</li>
+            <li>Fixed 0.45 stem scale regardless of actual RMS — causes pumping on dense tracks</li>
+            <li>Limiter at −1 dBFS is too hot — introduces distortion on heavy transients</li>
+            <li>No vocal reduction — if both songs have vocals, they clash throughout the transition</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Replace phase vocoder with pyrubberband (Rubber Band Library) for artefact-free time-stretch</li>
+          <li>Snap all gain-curve breakpoints to the nearest beat or bar boundary</li>
+          <li>Replace fixed 0.45 with per-stem RMS-matched gain balancing</li>
+          <li>Lower limiter ceiling to −3 dBFS and add true-peak detection</li>
+          <li>Hard-cut A vocals earlier in the transition window so they never overlap with B vocals</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(10)">← Previous</button>
+        <button class="btn-next" onclick="goto(12)">Next →</button>
+      </div>
+    </div>
+
+    <!-- ── Step 12 ── -->
+    <div class="step" id="step-12">
+      <div class="step-header">
+        <div class="step-num">12</div>
+        <div class="step-meta">
+          <h2>Set Assembly → Final WAV</h2>
+          <span class="module">dj_set.py · build_set() · _crossfade() · _normalise()</span>
+        </div>
+      </div>
+      <div class="severity">
+        <span class="chip critical">TEMPO SNAP AT BOUNDARY</span>
+        <span class="chip medium">FIXED 80MS CROSSFADE</span>
+        <span class="chip medium">PEAK NORM ON FINAL MIX</span>
+      </div>
+      <p class="description">Segments are concatenated in order: <code>[song_1_standalone] [transition_1] [song_2_standalone] …</code>. The standalone start after each transition is <code>entry_cue + transition_length × stretch_ratio</code>, which correctly accounts for how much of song B was consumed during the stretched transition window. Adjacent segments are joined with an 80 ms linear crossfade. The final assembled mix is peak-normalised to 0.92 and written as a float32 WAV.</p>
+      <div class="flow">
+        <span class="grn">Song 1 standalone</span>  0.0s → 30.7s<br>
+        <span class="acc">↕ 80ms crossfade</span><br>
+        <span class="ylw">Transition 1</span>         30.7s → 62.7s  (32s)<br>
+        <span class="acc">↕ 80ms crossfade</span><br>
+        <span class="grn">Song 2 standalone</span>  <span class="hl">62.7s → 98.7s</span>  <span class="cm">(start = entry + 32 × stretch_ratio)</span><br>
+        <span class="muted">...</span><br>
+        <span class="acc">↓ peak normalise to 0.92</span><br>
+        <span class="grn">→ SET_name.wav (float32)</span>
+      </div>
+      <div class="cards">
+        <div class="card pros">
+          <h3>✓ Pros</h3>
+          <ul>
+            <li>stretch_ratio-corrected standalone start eliminates position-jump cuts</li>
+            <li>80ms crossfade prevents clicks at segment boundaries</li>
+            <li>Position continuity guaranteed — exit cue = standalone end for middle tracks</li>
+          </ul>
+        </div>
+        <div class="card cons">
+          <h3>✗ Cons</h3>
+          <ul>
+            <li>Tempo snaps from stretched → natural at the transition/standalone boundary — audible at ≥5% stretch</li>
+            <li>80ms crossfade is fixed regardless of beat position — can land mid-beat and sound choppy</li>
+            <li>Peak normalisation after assembly: individual sections may be significantly louder/quieter than the overall peak</li>
+            <li>No fade-out at the end of the last track — just stops</li>
+          </ul>
+        </div>
+      </div>
+      <div class="improvements">
+        <h3>⚡ Improvements</h3>
+        <ul>
+          <li>Add a 4–8 bar de-stretch tail: at the end of each transition, gradually return B to its natural tempo rather than snapping</li>
+          <li>Align crossfade boundaries to the nearest zero-crossing or beat boundary</li>
+          <li>Use LUFS-based loudness normalisation on the final mix (−14 LUFS streaming target)</li>
+          <li>Add a 4-bar fade-out on the final track's outro</li>
+        </ul>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-prev" onclick="goto(11)">← Previous</button>
+        <button class="btn-next" disabled>Done ✓</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  let current = 0;
+  const total = 12;
+
+  function goto(n) {
+    document.getElementById('step-' + current).classList.remove('visible');
+    document.getElementById('nav-' + current).classList.remove('active');
+    current = n;
+    document.getElementById('step-' + current).classList.add('visible');
+    document.getElementById('nav-' + current).classList.add('active');
+    document.getElementById('progressBar').style.width = (current / total * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  function showMethod(which) {
+    document.getElementById('method-old').style.display = which === 'old' ? 'block' : 'none';
+    document.getElementById('method-new').style.display = which === 'new' ? 'block' : 'none';
+    document.getElementById('btn-old').style.background = which === 'old' ? 'var(--accent)' : 'var(--surface2)';
+    document.getElementById('btn-old').style.border     = which === 'old' ? 'none' : '1px solid var(--border)';
+    document.getElementById('btn-new').style.background = which === 'new' ? 'var(--accent)' : 'var(--surface2)';
+    document.getElementById('btn-new').style.border     = which === 'new' ? 'none' : '1px solid var(--border)';
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' && current < total) goto(current + 1);
+    if (e.key === 'ArrowLeft'  && current > 0)     goto(current - 1);
+  });
+
+  // Init progress bar
+  document.getElementById('progressBar').style.width = '0%';
+</script>
+</body>
+</html>
